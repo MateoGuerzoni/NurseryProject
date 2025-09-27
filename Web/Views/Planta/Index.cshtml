@@ -1,0 +1,192 @@
+﻿@using Dominio.Modelos;
+
+@if (@ViewBag.mensajeAgregar != null)
+{
+    <div class="alert alert-success">@ViewBag.mensajeAgregar</div>
+}
+
+@if (@ViewBag.mensajeEliminar != null)
+{
+    <div class="alert alert-danger">@ViewBag.mensajeEliminar</div>
+}
+
+<div class="container-fluid">
+    <div class="table-responsive">
+        <div class="table-title">
+            <div class="row">
+                <div class="col-sm-8"><h1>Plantas</h1></div>
+                <div class="col-sm-4">
+                    <button type="button" class="btn btn-info add-new" id="btnAgregarPlanta" style="padding-left: 2.5rem; padding-right: 2.5rem;"><i class="fa fa-plus"></i>Agregar Planta</button>
+                </div>
+                <div class="col-sm-12">
+                    <div class="input-group pb-1">
+                        <div class="input-group mb-1">
+                            <label for="selectOpcionBuscador" class="mr-1"><strong>Buscar por:</strong></label>
+                            <select id="selectOpcionBuscador" onchange="mostrarBuscador()">
+                                <option value="nombre">Nombre</option>
+                                <option value="ambiente">Ambiente</option>
+                                <option value="altura">Altura</option>
+                                <option value="tipo">Tipo</option>
+                            </select>
+                        </div>
+
+                        <div id="buscNombre" class="input-group mb-1">
+                            <label for="txtBuscarNombre" class="mr-1">Nombre: </label>
+                            <input type="text" id="txtBuscarNombre" placeholder="Buscar..." />
+                        </div>
+
+                        <div id="buscAltura" class="input-group mb-1" style="display: none">
+                            <label for="txtBuscarAlturaMinima" class="mr-1">Minimo: </label>
+                            <input type="number" id="txtBuscarAlturaMinima" placeholder="Buscar..." />
+                            <label for="txtBuscarAlturaMaxima" class="mr-1">Maximo: </label>
+                            <input type="number" id="txtBuscarAlturaMaxima" placeholder="Buscar..." />
+                        </div>
+                        <div id="buscAmbiente" class="input-group mb-1" style="display: none">
+                            <label for="selectAmbiente" class="mr-1">Ambiente: </label>
+                            <select id="selectAmbiente">
+                                <option value="Interior">Interior</option>
+                                <option value="Exterior">Exterior</option>
+                                <option value="Mixto">Mixto</option>
+                            </select>
+                        </div>
+                        <div id="buscTipo" class="input-group mb-1" style="display: none">
+                            <label for="selectTipo" class="mr-1">Tipo: </label>
+                            <select id="selectTipo" name="idT">
+                                <option value="">Seleccione...</option>
+                                @foreach (Tipo unT in ViewBag.Tipos)
+                                {
+                                    <option value="@unT.TipoId">@unT.nombre</option>
+                                }
+                            </select>
+                        </div>
+                        <button class="btn btn-primary" id="btnBuscarPlanta" style="padding-left: 1.5rem; padding-right: 1.5rem;">Buscar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <table class="table table-bordered table-responsive">
+            <thead>
+                <tr>
+                    <th>Descripcion</th>
+
+                    <th>Nombre cientifico</th>
+
+                    <th>Nombre vulgar</th>
+
+                    <th>Ambiente</th>
+
+                    <th>Altura</th>
+
+                    <th>Tipo</th>
+
+                    <th>Foto</th>
+
+                    <th>Ficha cuidados</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (ViewBag.listaPlantas.Count > 0)
+                {
+
+                    @foreach (Planta unaP in ViewBag.listaPlantas)
+                    {
+                        <tr>
+                            <td>@unaP.descripcion</td>
+
+                            <td>@unaP.nombreCientifico</td>
+
+                            <td>@unaP.nombreVulgar</td>
+
+                            <td>@unaP.ambiente</td>
+
+                            <td>@unaP.alturaMaxima</td>
+
+                            <td>@unaP.tipo.nombre</td>
+
+                            <td>
+                                <figure><img src="~/imagenes/@unaP.foto" height="40" width="40" /></figure>
+                            </td>
+
+                            <td>
+                                <a class="btn btn-dark" href="/Planta/Ver?idPlanta=@unaP.PlantaId">Ver</a>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <p>No hay plantas disponibles.</p>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+@section Scripts
+{
+    <script src="~/js/planta.js"></script>
+}
+
+<script>
+    function mostrarBuscador() {
+        let valor = document.querySelector("#selectOpcionBuscador").value;
+
+        let nombre = document.querySelector("#buscNombre");
+        let ambiente = document.querySelector("#buscAmbiente");
+        let altura = document.querySelector("#buscAltura");
+        let tipo = document.querySelector("#buscTipo");
+
+        switch (valor) {
+            case "nombre":
+                nombre.style.display = "block";
+                ambiente.style.display = "none";
+                altura.style.display = "none";
+                tipo.style.display = "none";
+                break;
+            case "ambiente":
+                ambiente.style.display = "block";
+                nombre.style.display = "none";
+                altura.style.display = "none";
+                tipo.style.display = "none";
+                break;
+            case "altura":
+                altura.style.display = "block";
+                nombre.style.display = "none";
+                ambiente.style.display = "none";
+                tipo.style.display = "none";
+                break;
+            case "tipo":
+                tipo.style.display = "block";
+                nombre.style.display = "none";
+                ambiente.style.display = "none";
+                altura.style.display = "none";
+                break;
+            default:
+        }
+    }
+</script>
+
+
+<style>
+    body {
+        color: #404E67;
+        background: #F5F7FA;
+        font-family: 'Open Sans', sans-serif;
+    }
+
+    table.table {
+        background: #ffffff;
+        table-layout: fixed;
+    }
+
+        table.table tr th, table.table tr td {
+            border-color: #e9e9e9;
+        }
+
+    .table-responsive {
+        overflow-x: hidden;
+    }
+</style>

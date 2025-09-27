@@ -1,0 +1,124 @@
+﻿@using Dominio.Modelos;
+@using Web.Models;
+@model ViewModelPlanta
+
+
+<div class="container-lg">
+    <div class="table-responsive">
+        <div class="table-wrapper">
+            <div class="table-title">
+                <div class="row">
+                    <div class="col-sm-8"><h1>Agregar planta</h1></div>
+                    @if (@ViewBag.mensajeError != null)
+                    {
+                        <div class="alert alert-danger">@ViewBag.mensajeError</div>
+                    }
+                </div>
+            </div>
+            <form id="AltaPlanta" asp-action="add" enctype="multipart/form-data" method="post">
+                <div class="form-group">
+                    <label>Descripción: </label>
+                    <input class="form-control" type="text" asp-for="objP.descripcion" />
+                </div>
+                <div class="form-group">
+                    <label>Nombre científico: </label>
+                    <input class="form-control" type="text" asp-for="objP.nombreCientifico" />
+                </div>
+                <div class="form-group">
+                    <label>Nombre vulgar: </label>
+                    <input class="form-control" type="text" asp-for="objP.nombreVulgar" />
+                </div>
+                <div class="form-group">
+                    <label>Ambiente: </label>
+                    <select id="selectAmbiente" asp-for="@Model.objP.ambiente">
+                        <option value="Interior">Interior</option>
+                        <option value="Exterior">Exterior</option>
+                        <option value="Mixto">Mixto</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Altura máxima: </label>
+                    <input class="form-control" type="number" asp-for="objP.alturaMaxima" />
+                </div>
+                <div class="form-group">
+                    <label asp-for="Foto" class="control-label"></label>
+                    <input asp-for="Foto" class="form-control" />
+                </div>
+                <div class="form-group">
+                    <label for="selectTipo">Tipo: </label>
+                    <select asp-for="@Model.objP.tipo.TipoId">
+                        @if (ViewBag.Tipos.Count > 0)
+                        {
+                            @foreach (Tipo unT in ViewBag.Tipos)
+                            {
+                                <option value="@unT.TipoId">@unT.nombre</option>
+                            }
+                        }
+                        else
+                        {
+                            <option>No hay tipos disponibles.</option>
+                        }
+                    </select>
+                </div>
+                <div class="card p-2 mb-3">
+                    <h3>Ficha tecnica</h3>
+                    <div class="form-group">
+                        <label>Frecuencia de riego: </label>
+                        <input class="form-control" type="number" asp-for="objP.fichaCuidados.frecuenciaRiego" />
+                    </div>
+                    <div class="form-group">
+                        <label for="selectUnidad">Unidad de tiempo: </label>
+                        <select id="selectUnidad" asp-for="@Model.objP.fichaCuidados.unidadRiego">
+                            <option value="">Seleccione...</option>
+                            <option value="D">Dias</option>
+                            <option value="S">Semanas</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="selectTipo">Iluminacion: </label>
+                        <select id="selectTipo" asp-for="@Model.objP.fichaCuidados.iluminacion.IluminacionId">
+                            @if (ViewBag.Iluminaciones.Count > 0)
+
+                                @foreach (Iluminacion item in ViewBag.Iluminaciones)
+                                {
+                                    <option value="@item.IluminacionId">@item.tipo</option>
+                                }
+                                else
+                                {
+                                    <option>No hay iluminaciones disponibles.</option>
+                                }
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Temperatura: </label>
+                        <input class="form-control" type="number" asp-for="objP.fichaCuidados.temperatura" />
+                    </div>
+                </div>
+                <div class="col-12">
+                    <button type="submit" class="btn btn-primary">Agregar planta</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        color: #404E67;
+        background: #F5F7FA;
+        font-family: 'Open Sans', sans-serif;
+    }
+
+    .table-wrapper {
+        width: 950px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 20px;
+        box-shadow: 0 1px 1px rgba(0,0,0,.05);
+    }
+
+    .table-responsive {
+        overflow-x: hidden;
+    }
+</style>
+

@@ -1,0 +1,18 @@
+# Visual Studio / .NET
+.vs/
+bin/
+obj/
+out/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+TestResults/
+packages/
+**/Properties/PublishProfiles/*.pubxml.user
+# IDEs
+.vscode/
+.idea/
+# SO
+.DS_Store
+Thumbs.db

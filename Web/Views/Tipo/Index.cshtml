@@ -1,0 +1,102 @@
+﻿@using Dominio.Modelos;
+
+
+@if (@ViewBag.mensajeAgregar != null)
+{
+    <div class="alert alert-success">@ViewBag.mensajeAgregar</div>
+}
+
+@if (@ViewBag.mensajeEliminar != null)
+{
+    <div class="alert alert-success">@ViewBag.mensajeEliminar</div>
+}
+
+@if (@ViewBag.mensajeEliminarErr != null)
+{
+    <div class="alert alert-danger">@ViewBag.mensajeEliminarErr</div>
+}
+
+<div class="container-fluid">
+    <div class="table-responsive">
+        <div class="table-title">
+            <div class="row">
+
+                <div class="col-sm-8"><h1>Tipos</h1></div>
+                <div class="col-sm-4">
+                    <button type="button" class="btn btn-info add-new" id="btnAgregarTipo" style="padding-left: 2.5rem; padding-right: 2.5rem;"><i class="fa fa-plus"></i>Agregar Tipo</button>
+                </div>
+
+                <div class="input-group mb-1">
+                    <div class="col-sm-12">
+                        <div class="input-group mb-1">
+                            <label for="txtBuscarNombre" class="mr-1">Nombre: </label>
+                            <input type="text" id="txtBuscarNombre" placeholder="Buscar por nombre..." />
+                        </div>
+                        <div class="input-group mb-1">
+                            <button class="btn btn-primary" id="btnBuscarTipo" style="padding-left: 1.5rem; padding-right: 1.5rem;">Buscar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+
+                    <th>Descripcion</th>
+
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (ViewBag.ListaTipo.Count > 0)
+                {
+                    @foreach (Tipo item in ViewBag.listaTipo)
+                    {
+                        <tr>
+                            <td>@item.nombre</td>
+
+                            <td>@item.descripcion</td>
+
+                            <td>
+                                <a class="btn btn-dark" title="Editar" data-toggle="tooltip" href="/Tipo/Ver/@item.TipoId">Editar</a>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <p>No hay tipos disponibles.</p>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts
+{
+    <script src="~/js/tipo.js"></script>
+}
+
+
+<style>
+    body {
+        color: #404E67;
+        background: #F5F7FA;
+        font-family: 'Open Sans', sans-serif;
+    }
+
+    table.table {
+        background: #ffffff;
+        table-layout: fixed;
+    }
+
+        table.table tr th, table.table tr td {
+            border-color: #e9e9e9;
+        }
+
+    .table-responsive {
+        overflow-x: hidden;
+    }
+</style>

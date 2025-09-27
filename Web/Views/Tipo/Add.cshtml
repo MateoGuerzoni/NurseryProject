@@ -1,0 +1,52 @@
+﻿@using Dominio.Modelos;
+@model Tipo
+
+@if (@ViewBag.mensajeError != null)
+{
+    <div class="alert alert-danger">@ViewBag.mensajeError</div>
+}
+
+<div class="container-lg">
+    <div class="table-responsive">
+        <div class="table-wrapper">
+            <div class="table-title">
+                <div class="row">
+                    <div class="col-sm-8"><h1>Agregar tipo</h1></div>
+                </div>
+            </div>
+            <form id="formularioRegistro" action="/Tipo/Add" method="post">
+                <div class="form-group">
+                    <label>Nombre: </label>
+                    <input class="form-control" type="text" value="@Model.nombre" name="nombre" id="txtNombre" />
+                </div>
+                <div class="form-group">
+                    <label>Descripcion: </label>
+                    <input class="form-control" type="text" value="@Model.descripcion" name="descripcion" id="txtDescripcion" />
+                </div>
+                <div class="col-12">
+                    <button type="submit" id="btnAgregarTipo" class="btn btn-primary">Agregar tipo</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        color: #404E67;
+        background: #F5F7FA;
+        font-family: 'Open Sans', sans-serif;
+    }
+
+    .table-wrapper {
+        width: 950px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 20px;
+        box-shadow: 0 1px 1px rgba(0,0,0,.05);
+    }
+
+    .table-responsive {
+        overflow-x: hidden;
+    }
+</style>

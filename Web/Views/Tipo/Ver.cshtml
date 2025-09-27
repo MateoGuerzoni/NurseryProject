@@ -1,0 +1,49 @@
+﻿@using Dominio.Modelos;
+@model Tipo
+@using Microsoft.AspNetCore.Http;
+
+@if (@ViewBag.mensajeError != null)
+{
+    <div class="alert alert-danger">@ViewBag.mensajeError</div>
+}
+
+<div class="container-lg">
+    <div class="table-responsive">
+        <div class="table-wrapper">
+            <div class="table-title">
+                <div class="row">
+                    <div class="col-sm-8"><h1>Datos del tipo</h1></div>
+                </div>
+            </div>
+            <label for="txtDescTipo">Descripcion: </label>
+            <textarea type="text" id="txtDescTipo" class="form-control">@Model.descripcion</textarea>
+            <button class="btn btn-success" id="btnEditarTipo">Editar</button>
+            <button class="btn btn-danger" id="btnEliminarTipo">Eliminar</button>
+        </div>
+    </div>
+</div>
+
+@section Scripts
+{
+    <script src="~/js/editarTipo.js"></script>
+}
+
+<style>
+    body {
+        color: #404E67;
+        background: #F5F7FA;
+        font-family: 'Open Sans', sans-serif;
+    }
+
+    .table-wrapper {
+        width: 700px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 20px;
+        box-shadow: 0 1px 1px rgba(0,0,0,.05);
+    }
+
+    .table-responsive {
+        overflow-x: hidden;
+    }
+</style>
